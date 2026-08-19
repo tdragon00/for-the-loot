@@ -1,0 +1,12 @@
+gameplay loop
+
+FIGHT get loot
+req equip inventory
+
+
+
+fight boss
+
+special encounters faction equiped guys who will have full synergy items equiped.
+
+Item slots helmet glv
