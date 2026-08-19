@@ -83,6 +83,7 @@ func _on_play_pressed() -> void:
 		# Save it to disk
 		GlobalState.save()	
 		play_pressed.emit()
+		get_tree().change_scene_to_file("res://scenes/game_scene/levels/level_1.tscn")
 	else:
 		print("No character selected!")
 
