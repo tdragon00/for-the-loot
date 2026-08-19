@@ -2,7 +2,7 @@ class_name RunData
 extends Resource
 
 ## The currently selected character ID or scene path
-@export var character_id: String = ""
+@export var character_data: CharacterClassData # <-- Change "Resource" to "CharacterClassData"
 
 ## An array of item IDs the player has collected this run
 @export var items: Array[String] = []

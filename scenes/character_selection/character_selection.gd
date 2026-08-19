@@ -11,6 +11,9 @@ signal back_pressed
 
 var selected_character: Button = null
 
+# --- NEW: Dictionary to map button instances to their resources ---
+var button_resource_map: Dictionary = {}
+
 func _ready() -> void:
 	setup_characters()
 	
@@ -35,6 +38,8 @@ func setup_characters() -> void:
 	]
 	
 	character_list.add_theme_constant_override("separation", 20)
+	button_resource_map.clear() # Reset the map when setting up
+	
 	for res in character_resources:
 		var data = res as CharacterClassData
 		if not data:
@@ -46,9 +51,10 @@ func setup_characters() -> void:
 		# This forces the buttons to stretch and share the screen space equally
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		# Set a minimum size for the character buttons: taller than wide
-	
-		# Set properties
+		
+		# --- NEW: Map the button instance to the resource ---
+		button_resource_map[button] = data
+		
 		# Set properties
 		button.character_name = data.class_name_str
 		var stats_text = "HP: %d \nMP: %d \nDef: %d \nStr: %d \nSpd: %.0f" % [data.max_hp, data.magic_power, data.defense, data.strength, data.speed]
@@ -63,8 +69,19 @@ func _on_character_selected(button: Button) -> void:
 	selected_character.set_selection_state(true)
 
 func _on_play_pressed() -> void:
-	if selected_character:
+	# Check if we have a character and if it exists in our dictionary map
+	if selected_character and button_resource_map.has(selected_character):
 		print("Playing with: ", selected_character.character_name)
+		
+		# Grab the active state
+		var current_state = GameState.get_or_create_state()
+		
+		# --- NEW: Retrieve the resource from the dictionary and duplicate it ---
+		var selected_resource = button_resource_map[selected_character]
+		current_state.run_data.character_data = selected_resource.duplicate(true)
+		
+		# Save it to disk
+		GlobalState.save()	
 		play_pressed.emit()
 	else:
 		print("No character selected!")
@@ -72,7 +89,6 @@ func _on_play_pressed() -> void:
 func _on_back_pressed() -> void:
 	print("Back pressed")
 	back_pressed.emit()
-
-
-func _on_back_button_pressed() -> void:
+	
+	# Transition back to the main menu
 	get_tree().change_scene_to_file("res://scenes/menus/main_menu/main_menu_with_animations.tscn")
