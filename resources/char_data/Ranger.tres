@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CharacterClassData" format=3 uid="uid://df1ijiinpjntr"]
+
+[ext_resource type="Script" uid="uid://gemsui4t1f2n" path="res://resources/char_data/character_class_data.gd" id="1_5ifcy"]
+
+[resource]
+script = ExtResource("1_5ifcy")
+class_name_str = "Ranger"
+max_hp = 110
+defense = 10
+strength = 15
+speed = 120.0
+metadata/_custom_type_script = "uid://gemsui4t1f2n"

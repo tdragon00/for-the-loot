@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://lwqj0bgaf81a"]
 
-[ext_resource type="Script" path="res://scenes/credits/scrollable_credits.gd" id="1_jnbjt"]
-[ext_resource type="PackedScene" path="res://scenes/credits/credits_label.tscn" id="2_35kdw"]
+[ext_resource type="Script" uid="uid://bd236j4iknlm4" path="res://scenes/credits/scrollable_credits.gd" id="1_jnbjt"]
+[ext_resource type="PackedScene" uid="uid://3o5va7di8snf" path="res://scenes/credits/credits_label.tscn" id="2_35kdw"]
 
 [node name="ScrollableCredits" type="Control" unique_id=1649718614]
 layout_mode = 3
@@ -17,3 +17,4 @@ unique_name_in_owner = true
 layout_mode = 1
 fit_content = false
 scroll_active = true
+script = null

@@ -19,6 +19,13 @@ config/icon="res://icon.svg"
 
 buses/default_bus_layout="uid://b8md6ytx4i44f"
 
+[autoload]
+
+AppConfig="*uid://cjke6crjg14a0"
+SceneLoader="*uid://cbwmrnp0af35y"
+ProjectMusicController="*uid://r5t485lr3p7t"
+ProjectUISoundController="*uid://cc37235kj4384"
+
 [dotnet]
 
 project/assembly_name="ForTheLoot"
@@ -30,7 +37,11 @@ version_control/autoload_on_startup=true
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/ai_assistant_hub/plugin.cfg")
+enabled=PackedStringArray("res://addons/ai_assistant_hub/plugin.cfg", "res://addons/copy_scene_tree/plugin.cfg", "res://addons/maaacks_game_template/plugin.cfg")
+
+[gui]
+
+theme/custom="res://resources/themes/expedition.tres"
 
 [internationalization]
 
@@ -55,6 +66,7 @@ ai_assistant_hub/preferences/thinking_target=0
 ai_assistant_hub/preferences/skip_greeting=false
 ai_assistant_hub/preferences/always_scroll_to_bottom=false
 ai_assistant_hub/preferences/audio_hints=true
+ai_assistant_hub/options/debug_http_content=false
 
 [rendering]
 

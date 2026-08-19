@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://d0njt7lpnu8n7"]
+
+[ext_resource type="Script" uid="uid://cqhyhkgse0e6n" path="res://scenes/character_selection/character_selection.gd" id="1_2gb4e"]
+
+[node name="CharacterSelection" type="Control" unique_id=697363313]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2gb4e")
+
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=418454622]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ContentContainer" type="VBoxContainer" parent="MainMargin" unique_id=1176589020]
+layout_mode = 2
+
+[node name="CharacterList" type="HBoxContainer" parent="MainMargin/ContentContainer" unique_id=771355848]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Spacer" type="Control" parent="MainMargin/ContentContainer" unique_id=598082177]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Footer" type="HBoxContainer" parent="MainMargin/ContentContainer" unique_id=1223355096]
+layout_mode = 2
+size_flags_horizontal = 15
+
+[node name="BackButton" type="Button" parent="MainMargin/ContentContainer/Footer" unique_id=1741264782]
+layout_mode = 2
+text = "Back"
+
+[node name="Spacer" type="Control" parent="MainMargin/ContentContainer/Footer" unique_id=2084801881]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayButton" type="Button" parent="MainMargin/ContentContainer/Footer" unique_id=824504185]
+layout_mode = 2
+text = "Play"

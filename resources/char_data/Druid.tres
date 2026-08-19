@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterClassData" format=3 uid="uid://omdrwvbxxwbd"]
+
+[ext_resource type="Script" uid="uid://gemsui4t1f2n" path="res://resources/char_data/character_class_data.gd" id="1_28nw8"]
+
+[resource]
+script = ExtResource("1_28nw8")
+class_name_str = "Druid"
+max_hp = 115
+magic_power = 15
+strength = 15
+metadata/_custom_type_script = "uid://gemsui4t1f2n"
