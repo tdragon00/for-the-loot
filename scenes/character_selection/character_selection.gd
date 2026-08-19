@@ -72,3 +72,7 @@ func _on_play_pressed() -> void:
 func _on_back_pressed() -> void:
 	print("Back pressed")
 	back_pressed.emit()
+
+
+func _on_back_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/menus/main_menu/main_menu_with_animations.tscn")

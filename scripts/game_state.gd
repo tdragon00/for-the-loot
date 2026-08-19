@@ -11,6 +11,9 @@ const FILE_PATH = "res://scripts/game_state.gd"
 @export var play_time : int
 @export var total_time : int
 
+# --- NEW RUN DATA VARIABLE ---
+@export var run_data: RunData
+
 static func get_level_state(level_state_key : String) -> LevelState:
 	if not has_game_state(): 
 		return
@@ -62,6 +65,11 @@ static func set_current_level_path(level_path : String) -> void:
 static func start_game() -> void:
 	var game_state := get_or_create_state()
 	game_state.total_games_played += 1
+	
+	# Optional: If run_data is somehow null when starting, create a safety fallback
+	if game_state.run_data == null:
+		game_state.run_data = RunData.new()
+		
 	GlobalState.save()
 
 static func continue_game() -> void:
@@ -76,4 +84,9 @@ static func reset() -> void:
 	game_state.checkpoint_level_path = ""
 	game_state.play_time = 0
 	game_state.total_time = 0
+	
+	# --- RESET THE RUN DATA ---
+	# Overwrites the old run with a blank slate
+	game_state.run_data = RunData.new() 
+	
 	GlobalState.save()

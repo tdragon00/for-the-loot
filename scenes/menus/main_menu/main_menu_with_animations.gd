@@ -17,13 +17,17 @@ var animation_state_machine : AnimationNodeStateMachinePlayback
 func load_game_scene() -> void:
 	GameState.start_game()
 	super.load_game_scene()
-
+	
+func load_character_select_scene() -> void:
+	GameState.start_game()
+	get_tree().change_scene_to_file("res://scenes/character_selection/character_selection.tscn")
+	
 func new_game() -> void:
 	if confirm_new_game and continue_game_button.visible:
 		new_game_confirmation.show()
 	else:
 		GameState.reset()
-		load_game_scene()
+		load_character_select_scene() # Swapped from load_game_scene()
 
 func intro_done() -> void:
 	animation_state_machine.travel("OpenMainMenu")
@@ -77,4 +81,4 @@ func _on_level_select_button_pressed() -> void:
 
 func _on_new_game_confirmation_confirmed() -> void:
 	GameState.reset()
-	load_game_scene()
+	load_character_select_scene() # Swapped from load_game_scene())

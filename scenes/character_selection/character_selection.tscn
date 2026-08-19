@@ -53,3 +53,5 @@ size_flags_horizontal = 3
 [node name="PlayButton" type="Button" parent="MainMargin/ContentContainer/Footer" unique_id=824504185]
 layout_mode = 2
 text = "Play"
+
+[connection signal="pressed" from="MainMargin/ContentContainer/Footer/BackButton" to="." method="_on_back_button_pressed"]
