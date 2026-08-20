@@ -1,6 +1,20 @@
 [gd_scene format=3 uid="uid://co8bi72lnco3e"]
 
 [ext_resource type="Script" uid="uid://bwf3dyxj2a65a" path="res://scenes/map_stuff/Event.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://6w554hek0qa7" path="res://assets/art/icons/enemy_icon.tres" id="2_5on7c"]
+[ext_resource type="Texture2D" uid="uid://b68xqqpfkfqrn" path="res://assets/art/icons/elite_icon.tres" id="3_c1s0l"]
+[ext_resource type="Texture2D" uid="uid://cchm3vljtslnh" path="res://assets/art/icons/boss_icon.tres" id="4_ap2op"]
+[ext_resource type="Texture2D" uid="uid://driqmrw7c8glo" path="res://assets/art/icons/shop_icon.tres" id="4_c1s0l"]
+[ext_resource type="Texture2D" uid="uid://vlfrygay6w0u" path="res://assets/art/icons/default.tres" id="6_ap2op"]
 
 [node name="Event" type="Node2D" unique_id=1920444439]
 script = ExtResource("1")
+monster_image = ExtResource("2_5on7c")
+elite_image = ExtResource("3_c1s0l")
+rest_image = ExtResource("4_c1s0l")
+shop_image = ExtResource("4_c1s0l")
+treasure_image = ExtResource("4_c1s0l")
+boss_image = ExtResource("4_ap2op")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=396958545]
+texture = ExtResource("6_ap2op")

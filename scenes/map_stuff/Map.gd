@@ -6,6 +6,7 @@ const PATH_COUNT = 12
 
 const MAP_SCALE = 20.0
 
+var room_types: Dictionary = {}
 var events = {}
 var event_scene = preload("res://scenes/map_stuff/Event.tscn")
 
@@ -17,8 +18,14 @@ func _ready():
 		var point = map_data.nodes[k]
 		var event = event_scene.instantiate()
 		event.position = point * MAP_SCALE + Vector2(200, 0)
+		
+		# 1. Add to tree FIRST so @onready nodes ($Sprite2D) get initialized
 		add_child(event)
 		events[k] = event
+		
+		# 2. Set up the room graphics SECOND
+		if map_data.room_types.has(k):
+			event.setup_room(map_data.room_types[k])
 	
 	for path in map_data.paths:
 		for i in range(path.size() - 1):

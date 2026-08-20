@@ -69,6 +69,7 @@ func generate(plane_len: int, _node_count: int, _path_count: int) -> Node:
 	var room_types = _assign_room_types(nodes, paths, FLOORS)	
 	var data = preload("res://scenes/map_stuff/MapData.gd").new()
 	data.set_paths(paths, nodes)
+	data.room_types = room_types
 	return data
 
 func _assign_room_types(nodes: Dictionary, paths: Array, floors_count: int) -> Dictionary:

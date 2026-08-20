@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://6w554hek0qa7"]
+
+[ext_resource type="Texture2D" uid="uid://degn7ppwdeny6" path="res://assets/art/icons/Icons_RPG.png" id="1_htk2i"]
+
+[resource]
+atlas = ExtResource("1_htk2i")
+region = Rect2(144, 176, 16, 16)

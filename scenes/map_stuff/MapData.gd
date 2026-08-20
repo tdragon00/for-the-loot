@@ -10,7 +10,7 @@ var room_types: Dictionary = {}   # Key: Vector2i -> Value: RoomType enum
 
 
 func set_paths(paths, points):
-	self.paths = paths
+	self.paths = paths #dont change?
 	
 	for path in paths:
 		for id in path:
