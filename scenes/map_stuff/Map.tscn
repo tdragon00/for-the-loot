@@ -1,6 +1,31 @@
 [gd_scene format=3 uid="uid://chmun6hfo78a0"]
 
 [ext_resource type="Script" uid="uid://cujfo56q7dk08" path="res://scenes/map_stuff/Map.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d1eynnohsho0l" path="res://assets/art/UIart/Tan_Banner_for_map.tres" id="2_nx72e"]
 
 [node name="Map" type="Node2D" unique_id=2046110003]
 script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=112888438]
+position = Vector2(566.99994, 112.99999)
+scale = Vector2(31, 31)
+texture = ExtResource("2_nx72e")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=414258814]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=232084140]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 576.00006
+offset_top = 239.00002
+offset_right = 576.00006
+offset_bottom = 239.00002
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(30.778345, 18.388243)
+color = Color(0.35993418, 0.1485281, 0.030718585, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1358316802]
+position = Vector2(576.00006, 239.00002)
+scale = Vector2(1.1427227, 0.68765706)

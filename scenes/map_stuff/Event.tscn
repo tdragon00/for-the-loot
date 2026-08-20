@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://driqmrw7c8glo" path="res://assets/art/icons/shop_icon.tres" id="4_c1s0l"]
 [ext_resource type="Texture2D" uid="uid://vlfrygay6w0u" path="res://assets/art/icons/default.tres" id="6_ap2op"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_xcslm"]
+
 [node name="Event" type="Node2D" unique_id=1920444439]
 script = ExtResource("1")
 monster_image = ExtResource("2_5on7c")
@@ -18,3 +20,8 @@ boss_image = ExtResource("4_ap2op")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=396958545]
 texture = ExtResource("6_ap2op")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2028534633]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1913109715]
+shape = SubResource("CircleShape2D_xcslm")
